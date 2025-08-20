@@ -2,7 +2,7 @@
 class Author:
     def __init__(self, name):
         if not isinstance(name, str) or len(name) == 0:
-            raise ValueError
+            raise 
         if hasattr(self, '_name'):
             raise AttributeError
         self._name = name
@@ -43,7 +43,7 @@ class Magazine:
         if isinstance(value, str) and 2 <= len(value) <= 16:
             self._name = value
         else:
-            raise ValueError("Magazine name must be a string between 2 and 16 characters.")
+            raise ValueError
 
     @property
     def category(self):
@@ -54,7 +54,7 @@ class Magazine:
         if isinstance(value, str) and len(value) > 0:
             self._category = value
         else:
-            raise ValueError("Magazine category must be a non-empty string.")
+            raise ValueError
 
     def articles(self):
         return [article for article in Article._all_articles if article.magazine == self]
@@ -87,12 +87,12 @@ class Article:
 
     def __init__(self, author, magazine, title):
         if not isinstance(author, Author):
-            raise TypeError("Author must be an instance of Author class.")
+            raise TypeError
         if not isinstance(magazine, Magazine):
-            raise TypeError("Magazine must be an instance of Magazine class.")
+            raise TypeError
         if not isinstance(title, str) or not (5 <= len(title) <= 50):
-            raise ValueError("Title must be a string between 5 and 50 characters.")
-
+            raise ValueError
+   
         self._title = title
         self.author = author
         self.magazine = magazine
@@ -109,7 +109,7 @@ class Article:
     @author.setter
     def author(self, value):
         if not isinstance(value, Author):
-            raise TypeError("Author must be an instance of Author.")
+            raise TypeError
         self._author = value
 
     @property
@@ -119,5 +119,5 @@ class Article:
     @magazine.setter
     def magazine(self, value):
         if not isinstance(value, Magazine):
-            raise TypeError("Magazine must be an instance of Magazine.")
+            raise TypeError
         self._magazine = value
